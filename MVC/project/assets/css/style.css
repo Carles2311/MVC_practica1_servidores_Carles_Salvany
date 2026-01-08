@@ -1,0 +1,132 @@
+body{
+    background-color: rgb(245, 245, 245);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin:0;
+}
+
+/* Sidabar*/
+/* Login*/
+.centered-body{ 
+  margin-top: 0px;
+  margin-left: 0;
+  width: 95vw;
+  height: 100vh;            
+    display: flex;
+    justify-content: center;     
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: blueviolet;
+}
+.login-container{
+    margin-top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+    width: 300px;
+    height: 400px;
+
+}
+input{
+    margin: 10px;
+    padding: 10px;
+    font-size: 16px;
+}
+button{
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: blueviolet;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-left: 5vw;
+    margin-top: 3vh;
+}
+
+/* Layout general */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Contenido */
+.content {
+  margin-right: 320px; /* espacio para el nav */
+}
+
+/* Sidebar derecha */
+.sidebar {
+  width: 50px;
+  background: #1f2937;
+  color: white;
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  padding: 1.5rem;
+}
+
+/* Título */
+.sidebar-title {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+/* Menú */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin-bottom: 0.75rem;
+}
+
+.sidebar a {
+  color: #d1d5db;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.sidebar a:hover {
+  color: white;
+}
+
+/* Estilo para las tarjetas de los posts */
+
+.post-card{
+    background-color: white;
+    border: 1px solid #3a3a3a;
+    border-radius: 5px;
+    padding: 25px;
+    margin-bottom: 15px;
+}
+
+ul{
+    list-style: none;
+  padding: 0;
+}
+
+h2{
+    margin: 0;
+}
+h2:hover{
+    color: #40536e;
+}
+
+p{
+    font-size: 14px;
+    text-align: justify;
+    margin-left: 30px;
+    
+}
+
+.deco1{
+    border-bottom: 2px solid rgb(46, 46, 46);
+    border-left: 2px solid rgb(46, 46, 46);
+    width: 15px;
+    height: 15px;
+    position:absolute;
+    margin-top: 6px;
+    margin-left: 6px;
+    border-radius: 2px;
+}
