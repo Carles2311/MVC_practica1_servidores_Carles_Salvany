@@ -1,16 +1,67 @@
 <?php
+
+require_once __DIR__ . '/../models/Post.php';
+require_once __DIR__ . '/../models/Users.php';
+
 class PostController
 {
     public function index()
     {
-        // 1. Obtener datos
-        $posts = [
-            ['title' => 'Descubriendo el arte de la luthería moderna', 'content' => 'Cada guitarra cuenta una historia única, desde la selección de la madera hasta el último detalle del acabado. En nuestro blog exploramos técnicas, entrevistas con luthiers y consejos para quienes buscan perfeccionar su instrumento. Sumérgete en el mundo donde tradición y creatividad se encuentran.'],
-            ['title' => 'Entre cuerdas y maderas: secretos de la luthería', 'content' => 'Desde el cuidado de las maderas hasta la precisión en los trastes, cada guitarra refleja la dedicación del luthier. Nuestro blog comparte técnicas, historias y consejos para músicos y aficionados que aman la artesanía detrás de cada instrumento.'],
-            ['title' => 'El sonido nace en las manos del luthier', 'content' => 'La magia de una guitarra empieza con la pasión por el detalle. Descubre cómo los luthiers combinan tradición y creatividad para crear instrumentos únicos, y aprende tips para mantener tu guitarra en perfecto estado.'],
-        ];
-
-        // 2. Cargar vista
+    
+        $posts = Post::getAll();
         require 'views/posts/index.php';
     }
+
+    public function show()
+    {
+        if (!isset($_GET['id'])) {
+            die('ID de post no especificado');
+        }
+
+        $id = $_GET['id'];
+        $post = Post::getById($id);
+        $usersModel = new Users();
+        $creator = $usersModel->findByUsername($post['user_creator']);
+
+        require 'views/posts/show.php';
+    }
+    public function admin()
+    {
+        $posts = Post::getAll();
+        require 'views/posts/admin.php';
+    }
+
+    public function delete()
+{
+    if (!isset($_POST['id'])) {
+        die('ID no especificado');
+    }
+
+    $id = $_POST['id'];
+
+    Post::deleteById($id);
+
+    header("Location: index.php?controller=post&action=admin");
+    exit;
+}
+    public function create()
+    {
+        require 'views/posts/create.php';
+    }
+    public function store()
+{
+    if (!isset($_POST['title']) || !isset($_POST['content'])) {
+        die('Datos incompletos');
+    }
+
+    $title = $_POST['title'];
+    $content = $_POST['content'];
+    $user_creator = $_SESSION['user']['username']; 
+
+    Post::create($title, $content, $user_creator);
+
+    header("Location: index.php?controller=post&action=create");
+    exit;
+}
+
 }
